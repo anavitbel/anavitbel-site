@@ -357,55 +357,11 @@ button.btn {
 
 /* Parents */
 .section--parents {
+  background: var(--bg-alt);
+}
+
+.section--parents .feature {
   background: var(--surface);
-}
-
-.parents {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.parents__text h2 {
-  margin: 0 0 16px;
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-}
-
-.parents__text p {
-  margin: 0 0 16px;
-  color: var(--text-muted);
-}
-
-.parents__note {
-  padding: 16px 18px;
-  border-left: 4px solid var(--primary);
-  background: var(--primary-light);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  color: var(--text) !important;
-  font-weight: 500;
-}
-
-.image-placeholder {
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
-  border: 2px dashed #7dd3fc;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: var(--text-muted);
-  font-weight: 600;
-  text-align: center;
-  padding: 24px;
-}
-
-.image-placeholder__sub {
-  font-size: 0.85rem;
-  font-weight: 400;
 }
 
 /* CTA */
@@ -415,33 +371,58 @@ button.btn {
 
 .cta__inner {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  text-align: center;
   gap: 32px;
-  padding: 48px;
+  padding: 56px 48px;
   border-radius: calc(var(--radius) + 4px);
   background: linear-gradient(135deg, #1d4ed8, #2563eb 50%, #0ea5e9);
   color: #fff;
   box-shadow: var(--shadow);
 }
 
-.cta__badge {
-  margin: 0 0 10px;
-  font-weight: 600;
-  opacity: 0.95;
+.cta__content {
+  max-width: 640px;
 }
 
 .cta__content h2 {
-  margin: 0 0 10px;
+  margin: 0 0 24px;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1.25;
 }
 
-.cta__content p {
+.cta__pricing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px 20px;
+  margin-bottom: 20px;
+}
+
+.cta__price-current {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.cta__price-old {
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 500;
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.cta__text {
   margin: 0;
   max-width: 52ch;
+  margin-inline: auto;
   opacity: 0.92;
+  line-height: 1.55;
 }
 
 .btn--cta {
@@ -733,7 +714,6 @@ body.modal-open {
   }
 
   .hero__grid,
-  .parents,
   .cards--3,
   .cards--2 {
     grid-template-columns: 1fr;
