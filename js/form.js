@@ -11,6 +11,7 @@
 
   function openModal() {
     lastFocusedElement = document.activeElement;
+    modal.classList.remove("is-closing");
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
@@ -28,13 +29,21 @@
   }
 
   function closeModal() {
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-
-    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-      lastFocusedElement.focus();
+    if (!modal.classList.contains("is-open") || modal.classList.contains("is-closing")) {
+      return;
     }
+
+    modal.classList.add("is-closing");
+    modal.setAttribute("aria-hidden", "true");
+
+    window.setTimeout(function () {
+      modal.classList.remove("is-open", "is-closing");
+      document.body.classList.remove("modal-open");
+
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+    }, 420);
   }
 
   function setSubmitting(isSubmitting) {
